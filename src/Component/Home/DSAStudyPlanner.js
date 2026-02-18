@@ -1,32 +1,47 @@
 import { useState } from "react";
-import SuccessVideos from "./SuccessVideo";
 
-// ─── Shared styles ────────────────────────────────────────────────────────────
+// ─── Unified Theme Tokens (matching hero's teal-dark atmosphere) ──────────────
+const GREEN = "#00E5A0";
+const GREEN_DIM = "rgba(0,229,160,0.10)";
+const GREEN_BORDER = "rgba(0,229,160,0.22)";
+
+// Hero-matched backgrounds: deep navy-teal gradient family
+const BG = "#070d12";
+const SURFACE = "rgba(255,255,255,0.035)"; // glassmorphic card bg
+const SURFACE_HOVER = "rgba(0,229,160,0.05)";
+const BORDER = "rgba(255,255,255,0.08)";
+const BORDER_ACCENT = "rgba(0,229,160,0.20)";
+
+const TEXT = "#e8f0f7";
+const TEXT_MID = "#7a99b8";
+const TEXT_DIM = "#2e4458";
+
+// ─── Shared table styles ──────────────────────────────────────────────────────
 const thStyle = {
   padding: "10px 20px",
   textAlign: "left",
   fontSize: "10px",
   fontWeight: 700,
-  letterSpacing: "1px",
+  letterSpacing: "1.5px",
   textTransform: "uppercase",
-  color: "#475569",
-  background: "rgba(255,255,255,0.02)",
-  borderBottom: "1px solid rgba(255,255,255,0.06)",
+  color: TEXT_DIM,
+  background: "rgba(0,0,0,0.25)",
+  borderBottom: `1px solid ${BORDER}`,
 };
 
 const tdStyle = {
   padding: "14px 20px",
   borderBottom: "1px solid rgba(255,255,255,0.04)",
   verticalAlign: "top",
-  color: "#cbd5e1",
+  color: TEXT_MID,
   lineHeight: "1.6",
 };
 
 const sessionLabelStyle = {
   fontWeight: 700,
-  color: "#e2e8f0",
+  color: TEXT,
   fontSize: "13px",
-  fontFamily: "'DM Mono', monospace",
+  fontFamily: "'JetBrains Mono', monospace",
   whiteSpace: "nowrap",
 };
 
@@ -41,19 +56,18 @@ function ResourceLink({ href, children }) {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        color: hovered ? "#c7d2fe" : "#a5b4fc",
+        color: hovered ? GREEN : "rgba(0,229,160,0.7)",
         textDecoration: "none",
-        fontSize: "12px",
+        fontSize: "11px",
+        fontWeight: 600,
         display: "inline-flex",
         alignItems: "center",
         gap: "4px",
-        padding: "3px 8px",
-        borderRadius: "6px",
-        background: hovered
-          ? "rgba(165,180,252,0.18)"
-          : "rgba(165,180,252,0.08)",
-        border: `1px solid ${hovered ? "rgba(165,180,252,0.4)" : "rgba(165,180,252,0.15)"}`,
-        transition: "all 0.2s",
+        padding: "3px 10px",
+        borderRadius: "4px",
+        background: hovered ? GREEN_DIM : "rgba(0,229,160,0.05)",
+        border: `1px solid ${hovered ? GREEN_BORDER : "rgba(0,229,160,0.10)"}`,
+        transition: "all 0.15s",
         marginBottom: "4px",
         marginRight: "4px",
       }}
@@ -69,14 +83,15 @@ function Badge({ label, color }) {
       style={{
         fontSize: "10px",
         fontWeight: 700,
-        padding: "3px 8px",
-        borderRadius: "20px",
-        background: `${color}22`,
+        padding: "3px 9px",
+        borderRadius: "4px",
+        background: `${color}15`,
         color,
-        border: `1px solid ${color}44`,
-        letterSpacing: "0.5px",
+        border: `1px solid ${color}30`,
+        letterSpacing: "0.8px",
         textTransform: "uppercase",
         whiteSpace: "nowrap",
+        fontFamily: "'JetBrains Mono', monospace",
       }}
     >
       {label}
@@ -91,15 +106,16 @@ function ImportanceBadge({ text }) {
         fontSize: "10px",
         fontWeight: 800,
         padding: "4px 10px",
-        borderRadius: "20px",
-        background: "rgba(239,68,68,0.15)",
-        color: "#f87171",
-        border: "1px solid rgba(239,68,68,0.35)",
-        letterSpacing: "0.5px",
+        borderRadius: "4px",
+        background: "rgba(255,60,60,0.10)",
+        color: "#ff6060",
+        border: "1px solid rgba(255,60,60,0.22)",
+        letterSpacing: "0.8px",
         textTransform: "uppercase",
         display: "inline-flex",
         alignItems: "center",
         gap: "4px",
+        fontFamily: "'JetBrains Mono', monospace",
       }}
     >
       🔥 {text}
@@ -107,7 +123,6 @@ function ImportanceBadge({ text }) {
   );
 }
 
-// ─── TableRow — defined before all section tables ─────────────────────────────
 function TableRow({ session, content, resources, extra }) {
   const [hovered, setHovered] = useState(false);
   return (
@@ -115,7 +130,7 @@ function TableRow({ session, content, resources, extra }) {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        background: hovered ? "rgba(255,255,255,0.025)" : "transparent",
+        background: hovered ? "rgba(0,229,160,0.03)" : "transparent",
         transition: "background 0.15s",
       }}
     >
@@ -342,7 +357,7 @@ function TwoPointerTable() {
                 <ResourceLink href="#">📋 Google Interview Video</ResourceLink>
               </>
             }
-            extra={<Badge label="Google" color="#4ade80" />}
+            extra={<Badge label="Google" color={GREEN} />}
           />
           <TableRow
             session="Microsoft OA"
@@ -364,7 +379,7 @@ function TwoPointerTable() {
                 <ResourceLink href="#">📋 DOC</ResourceLink>
               </>
             }
-            extra={<Badge label="Google" color="#4ade80" />}
+            extra={<Badge label="Google" color={GREEN} />}
           />
           <TableRow
             session="Google SDE-3 Part 2"
@@ -375,7 +390,7 @@ function TwoPointerTable() {
                 <ResourceLink href="#">📋 DOC</ResourceLink>
               </>
             }
-            extra={<Badge label="Google" color="#4ade80" />}
+            extra={<Badge label="Google" color={GREEN} />}
           />
         </tbody>
       </table>
@@ -548,7 +563,7 @@ function GreedyTable() {
     {
       t: "Advanced",
       c: "Greedy + Math Analysis",
-      p: <Badge label="Atlassian 70LPA" color="#34d399" />,
+      p: <Badge label="Atlassian 70LPA" color={GREEN} />,
       r: (
         <>
           <ResourceLink href="#">📋 Video</ResourceLink>
@@ -580,7 +595,7 @@ function GreedyTable() {
                 <>
                   <div
                     style={{
-                      color: "#e2e8f0",
+                      color: TEXT,
                       marginBottom: "6px",
                       fontWeight: 500,
                     }}
@@ -1016,14 +1031,13 @@ function TreesTable() {
   );
 }
 
-// ─── Section metadata (Table refs safe now — all functions declared above) ────
+// ─── Section metadata ─────────────────────────────────────────────────────────
 const SECTION_META = [
   {
     key: "hashing",
     icon: "🔢",
     label: "Hashing · Prefix Sum · Suffix Sum",
-    accent: "#7C3AED",
-    glow: "rgba(124,58,237,0.25)",
+    accent: GREEN,
     sessions: 20,
     tag: "Foundation",
     Table: HashingTable,
@@ -1032,8 +1046,7 @@ const SECTION_META = [
     key: "twoPointer",
     icon: "👉",
     label: "Two Pointer",
-    accent: "#0EA5E9",
-    glow: "rgba(14,165,233,0.25)",
+    accent: "#60a5fa",
     sessions: 5,
     tag: "Core",
     Table: TwoPointerTable,
@@ -1042,8 +1055,7 @@ const SECTION_META = [
     key: "binarySearch",
     icon: "🔍",
     label: "Binary Search",
-    accent: "#EF4444",
-    glow: "rgba(239,68,68,0.25)",
+    accent: "#f97316",
     sessions: 6,
     tag: "Core",
     Table: BinarySearchTable,
@@ -1052,8 +1064,7 @@ const SECTION_META = [
     key: "greedy",
     icon: "🎯",
     label: "Greedy Algorithms",
-    accent: "#F59E0B",
-    glow: "rgba(245,158,11,0.25)",
+    accent: "#fbbf24",
     sessions: 7,
     tag: "Advanced",
     Table: GreedyTable,
@@ -1062,8 +1073,7 @@ const SECTION_META = [
     key: "recursion",
     icon: "🌀",
     label: "Recursion",
-    accent: "#8B5CF6",
-    glow: "rgba(139,92,246,0.25)",
+    accent: "#a78bfa",
     sessions: 1,
     tag: "Foundation",
     Table: RecursionTable,
@@ -1073,7 +1083,6 @@ const SECTION_META = [
     icon: "📊",
     label: "Dynamic Programming",
     accent: "#06B6D4",
-    glow: "rgba(6,182,212,0.25)",
     sessions: 5,
     tag: "Advanced",
     Table: DPTable,
@@ -1082,8 +1091,7 @@ const SECTION_META = [
     key: "graph",
     icon: "🕸️",
     label: "Graph",
-    accent: "#10B981",
-    glow: "rgba(16,185,129,0.25)",
+    accent: GREEN,
     sessions: 6,
     tag: "Advanced",
     Table: GraphTable,
@@ -1092,8 +1100,7 @@ const SECTION_META = [
     key: "math",
     icon: "🧮",
     label: "Math",
-    accent: "#F97316",
-    glow: "rgba(249,115,22,0.25)",
+    accent: "#f87171",
     sessions: 6,
     tag: "Core",
     Table: MathTable,
@@ -1102,17 +1109,97 @@ const SECTION_META = [
     key: "trees",
     icon: "🌳",
     label: "Trees",
-    accent: "#22C55E",
-    glow: "rgba(34,197,94,0.25)",
+    accent: "#34d399",
     sessions: 5,
     tag: "Advanced",
     Table: TreesTable,
   },
 ];
 
-const TOTAL_SESSIONS = SECTION_META.reduce((a, b) => a + b.sessions, 0);
+// ─── Topic Card (navigation grid) ─────────────────────────────────────────────
+function TopicCard({ meta, isOpen, onClick }) {
+  const [hovered, setHovered] = useState(false);
+  const active = isOpen || hovered;
+  return (
+    <button
+      onClick={onClick}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{
+        background: active
+          ? `linear-gradient(135deg, ${meta.accent}18 0%, rgba(0,0,0,0.3) 100%)`
+          : "linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%)",
+        border: `1px solid ${active ? meta.accent + "50" : "rgba(255,255,255,0.07)"}`,
+        borderRadius: "12px",
+        padding: "18px 16px",
+        cursor: "pointer",
+        textAlign: "left",
+        transition: "all 0.25s ease",
+        boxShadow: active
+          ? `0 4px 24px ${meta.accent}18, inset 0 1px 0 rgba(255,255,255,0.08)`
+          : "inset 0 1px 0 rgba(255,255,255,0.04)",
+        backdropFilter: "blur(12px)",
+        position: "relative",
+        overflow: "hidden",
+      }}
+    >
+      {/* Subtle top highlight line */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: "1px",
+          background: active
+            ? `linear-gradient(90deg, transparent, ${meta.accent}60, transparent)`
+            : "linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent)",
+          transition: "all 0.25s",
+        }}
+      />
 
-// ─── Section accordion header ─────────────────────────────────────────────────
+      <div style={{ fontSize: "22px", marginBottom: "10px", display: "block" }}>
+        {meta.icon}
+      </div>
+      <div
+        style={{
+          fontSize: "12px",
+          fontWeight: 700,
+          color: active ? meta.accent : TEXT_MID,
+          marginBottom: "6px",
+          lineHeight: 1.3,
+          transition: "color 0.2s",
+        }}
+      >
+        {meta.label}
+      </div>
+      <div
+        style={{
+          fontSize: "10px",
+          color: TEXT_DIM,
+          fontFamily: "'JetBrains Mono', monospace",
+          display: "flex",
+          alignItems: "center",
+          gap: "6px",
+        }}
+      >
+        <span
+          style={{
+            display: "inline-block",
+            width: "6px",
+            height: "6px",
+            borderRadius: "50%",
+            background: active ? meta.accent : TEXT_DIM,
+            transition: "background 0.2s",
+          }}
+        />
+        {meta.sessions} sessions
+      </div>
+    </button>
+  );
+}
+
+// ─── Accordion Section Header ─────────────────────────────────────────────────
 function SectionHeader({ meta, isOpen, onToggle }) {
   const [hovered, setHovered] = useState(false);
   return (
@@ -1125,33 +1212,33 @@ function SectionHeader({ meta, isOpen, onToggle }) {
         border: "none",
         cursor: "pointer",
         textAlign: "left",
-        padding: "20px 28px",
+        padding: "18px 24px",
         display: "flex",
         alignItems: "center",
         gap: "16px",
-        transition: "all 0.3s",
-        borderBottom: isOpen ? `1px solid ${meta.accent}33` : "none",
+        transition: "all 0.2s",
+        borderBottom: isOpen ? `1px solid ${meta.accent}18` : "none",
         background: isOpen
-          ? `linear-gradient(135deg, ${meta.accent}22, ${meta.accent}08)`
+          ? `linear-gradient(90deg, ${meta.accent}0a 0%, transparent 60%)`
           : hovered
-            ? `${meta.accent}10`
+            ? "rgba(255,255,255,0.015)"
             : "transparent",
       }}
     >
       <div
         style={{
-          width: "44px",
-          height: "44px",
-          borderRadius: "12px",
+          width: "42px",
+          height: "42px",
+          borderRadius: "10px",
           flexShrink: 0,
-          background: `${meta.accent}20`,
-          border: `1px solid ${meta.accent}40`,
+          background: isOpen ? `${meta.accent}18` : "rgba(255,255,255,0.04)",
+          border: `1px solid ${isOpen ? meta.accent + "45" : "rgba(255,255,255,0.07)"}`,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           fontSize: "20px",
-          boxShadow: isOpen ? `0 0 16px ${meta.glow}` : "none",
-          transition: "box-shadow 0.3s",
+          boxShadow: isOpen ? `0 0 20px ${meta.accent}25` : "none",
+          transition: "all 0.2s",
         }}
       >
         {meta.icon}
@@ -1160,56 +1247,75 @@ function SectionHeader({ meta, isOpen, onToggle }) {
       <div style={{ flex: 1 }}>
         <div
           style={{
-            fontSize: "16px",
+            fontSize: "15px",
             fontWeight: 700,
-            color: "#f1f5f9",
+            color: isOpen ? TEXT : "#8a9db5",
             letterSpacing: "-0.2px",
+            transition: "color 0.2s",
           }}
         >
           {meta.label}
         </div>
         <div
           style={{
-            fontSize: "12px",
-            color: "#64748b",
-            marginTop: "2px",
+            fontSize: "11px",
+            color: TEXT_DIM,
+            marginTop: "3px",
             display: "flex",
             alignItems: "center",
-            gap: "10px",
+            gap: "8px",
+            fontFamily: "'JetBrains Mono', monospace",
           }}
         >
           <span>{meta.sessions} sessions</span>
+          <span style={{ color: "#1a2d3f" }}>·</span>
           <span
             style={{
-              width: "3px",
-              height: "3px",
-              borderRadius: "50%",
-              background: "#475569",
-              display: "inline-block",
+              color: isOpen ? meta.accent : TEXT_DIM,
+              transition: "color 0.2s",
             }}
-          />
-          <span
-            style={{ color: meta.accent, fontWeight: 600, fontSize: "11px" }}
           >
             {meta.tag}
           </span>
         </div>
       </div>
 
+      {/* Thin accent bar */}
       <div
         style={{
-          width: "28px",
-          height: "28px",
-          borderRadius: "8px",
-          background: isOpen ? `${meta.accent}22` : "rgba(255,255,255,0.05)",
-          border: `1px solid ${isOpen ? meta.accent + "44" : "rgba(255,255,255,0.1)"}`,
+          width: "48px",
+          height: "3px",
+          background: "rgba(255,255,255,0.05)",
+          borderRadius: "2px",
+          overflow: "hidden",
+        }}
+      >
+        <div
+          style={{
+            width: isOpen ? "100%" : "0%",
+            background: `linear-gradient(90deg, ${meta.accent}, ${meta.accent}80)`,
+            height: "100%",
+            transition: "width 0.4s ease",
+            borderRadius: "2px",
+          }}
+        />
+      </div>
+
+      <div
+        style={{
+          width: "26px",
+          height: "26px",
+          borderRadius: "6px",
+          background: isOpen ? `${meta.accent}18` : "transparent",
+          border: `1px solid ${isOpen ? meta.accent + "35" : "rgba(255,255,255,0.07)"}`,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          color: isOpen ? meta.accent : "#475569",
-          fontSize: "14px",
-          transition: "all 0.3s",
-          transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
+          color: isOpen ? meta.accent : TEXT_DIM,
+          fontSize: "13px",
+          transition: "all 0.2s",
+          transform: isOpen ? "rotate(180deg)" : "none",
+          flexShrink: 0,
         }}
       >
         ▾
@@ -1244,15 +1350,16 @@ export default function DSAStudyPlanner() {
     <div
       style={{
         minHeight: "100vh",
-        background:
-          "linear-gradient(135deg, #020817 0%, #0a1628 40%, #0d1f3c 100%)",
+        // Unified hero-matched background: deep navy with subtle teal tint
+        background: `radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0,180,140,0.12) 0%, transparent 60%),
+                   radial-gradient(ellipse 60% 40% at 80% 20%, rgba(0,120,160,0.08) 0%, transparent 50%),
+                   linear-gradient(180deg, #070d12 0%, #060b10 50%, #050a0f 100%)`,
         fontFamily: "'DM Sans', -apple-system, sans-serif",
-        color: "#e2e8f0",
+        color: TEXT,
         position: "relative",
-        overflow: "hidden",
       }}
     >
-      {/* Grid overlay */}
+      {/* Subtle grid overlay — matches hero texture */}
       <div
         style={{
           position: "fixed",
@@ -1260,33 +1367,50 @@ export default function DSAStudyPlanner() {
           pointerEvents: "none",
           zIndex: 0,
           backgroundImage:
-            "linear-gradient(rgba(99,102,241,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,0.04) 1px,transparent 1px)",
-          backgroundSize: "48px 48px",
+            "linear-gradient(rgba(255,255,255,0.014) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.014) 1px,transparent 1px)",
+          backgroundSize: "44px 44px",
         }}
       />
-      {/* Glow orbs */}
+
+      {/* Top atmospheric glow — matches hero's teal radial */}
       <div
         style={{
           position: "fixed",
-          top: "-200px",
-          right: "-200px",
+          top: "-160px",
+          right: "-80px",
           width: "600px",
           height: "600px",
-          background:
-            "radial-gradient(circle,rgba(99,102,241,0.08) 0%,transparent 70%)",
+          background: `radial-gradient(circle, ${GREEN}0e 0%, transparent 65%)`,
           pointerEvents: "none",
           zIndex: 0,
         }}
       />
+
+      {/* Secondary blue-teal accent glow */}
+      <div
+        style={{
+          position: "fixed",
+          top: "30%",
+          left: "-150px",
+          width: "450px",
+          height: "450px",
+          background:
+            "radial-gradient(circle, rgba(0,140,200,0.07) 0%, transparent 65%)",
+          pointerEvents: "none",
+          zIndex: 0,
+        }}
+      />
+
+      {/* Bottom depth glow */}
       <div
         style={{
           position: "fixed",
           bottom: "-200px",
-          left: "-200px",
+          left: "-100px",
           width: "500px",
           height: "500px",
           background:
-            "radial-gradient(circle,rgba(16,185,129,0.06) 0%,transparent 70%)",
+            "radial-gradient(circle, rgba(6,182,212,0.05) 0%, transparent 70%)",
           pointerEvents: "none",
           zIndex: 0,
         }}
@@ -1301,315 +1425,94 @@ export default function DSAStudyPlanner() {
           padding: "0 24px 80px",
         }}
       >
-        {/* ── Header ── */}
-        <div style={{ padding: "40px 0 32px" }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "10px",
-              marginBottom: "32px",
-            }}
-          >
-            <div
-              style={{
-                width: "32px",
-                height: "32px",
-                borderRadius: "8px",
-                background: "linear-gradient(135deg,#6366f1,#8b5cf6)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: "16px",
-                boxShadow: "0 0 20px rgba(99,102,241,0.4)",
-              }}
-            >
-              ⚖️
-            </div>
-            <span
-              style={{
-                fontWeight: 800,
-                fontSize: "18px",
-                letterSpacing: "-0.5px",
-                background: "linear-gradient(135deg,#6366f1,#a5b4fc)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              CodeLegal
-            </span>
-            <div
-              style={{
-                marginLeft: "6px",
-                fontSize: "10px",
-                fontWeight: 700,
-                padding: "3px 8px",
-                borderRadius: "20px",
-                background: "rgba(99,102,241,0.15)",
-                color: "#818cf8",
-                border: "1px solid rgba(99,102,241,0.3)",
-                letterSpacing: "1px",
-                textTransform: "uppercase",
-              }}
-            >
-              DSA Curriculum
-            </div>
-          </div>
-          <h1
-            style={{
-              fontSize: "clamp(28px,4vw,42px)",
-              fontWeight: 900,
-              letterSpacing: "-1.5px",
-              lineHeight: 1.1,
-              marginBottom: "12px",
-              background: "linear-gradient(135deg,#f1f5f9 20%,#94a3b8 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
-            Kumar K DSA + OA + CP sheet
-          </h1>
-          <div className="max-w-4xl mx-auto text-center py-12 px-6">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Built After Deep Industry-Level Analysis
-            </h2>
-
-            <p className="text-gray-300 text-lg leading-relaxed">
-              This sheet has been meticulously curated after an in-depth
-              analysis of
-              <span className="text-white font-semibold">
-                {" "}
-                Online Assessments and Interview questions{" "}
-              </span>
-              asked at leading product-based companies such as
-              <span className="text-white font-semibold">
-                {" "}
-                Amazon, Google, Microsoft, Apple{" "}
-              </span>
-              and many more for the 2025–2026 hiring cycles.
-            </p>
-
-            <p className="text-gray-400 text-lg leading-relaxed mt-6">
-              Additionally, recent trends and patterns observed in
-              <span className="text-white font-semibold">
-                {" "}
-                Codeforces and LeetCode contests{" "}
-              </span>
-              have been carefully studied and incorporated to ensure this sheet
-              aligns with current competitive programming and hiring standards.
-            </p>
-          </div>
-          <div className="max-w-2xl mx-auto mt-10">
-            <div
-              className="bg-white/10 backdrop-blur-lg border border-white/20 
-                  shadow-2xl rounded-2xl p-8 
-                  transition-all duration-300 hover:shadow-purple-500/20"
-            >
-              <h2 className="text-xl font-semibold text-white mb-6">
-                🚀 This sheet will help you achieve:
-              </h2>
-
-              <ol className="space-y-4">
-                <li className="flex items-start gap-3 text-gray-200">
-                  <span
-                    className="flex items-center justify-center 
-                         w-7 h-7 rounded-full 
-                         bg-gradient-to-r from-purple-500 to-indigo-500 
-                         text-white text-sm font-semibold"
-                  >
-                    1
-                  </span>
-                  <span>
-                    <span className="font-medium text-white">
-                      DSA prep for Interview
-                    </span>{" "}
-                    <span className="text-gray-400">(till MAANG level)</span>
-                  </span>
-                </li>
-
-                <li className="flex items-start gap-3 text-gray-200">
-                  <span
-                    className="flex items-center justify-center 
-                         w-7 h-7 rounded-full 
-                         bg-gradient-to-r from-purple-500 to-indigo-500 
-                         text-white text-sm font-semibold"
-                  >
-                    2
-                  </span>
-                  <span>
-                    <span className="font-medium text-white">
-                      DSA prep for OA
-                    </span>{" "}
-                    <span className="text-gray-400">(till MAANG level)</span>
-                  </span>
-                </li>
-
-                <li className="flex items-start gap-3 text-gray-200">
-                  <span
-                    className="flex items-center justify-center 
-                         w-7 h-7 rounded-full 
-                         bg-gradient-to-r from-purple-500 to-indigo-500 
-                         text-white text-sm font-semibold"
-                  >
-                    3
-                  </span>
-                  <span>
-                    <span className="font-medium text-white">
-                      DSA prep for CP
-                    </span>
-                  </span>
-                </li>
-              </ol>
-            </div>
-          </div>
-          <SuccessVideos />
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "12px",
-              marginTop: "28px",
-            }}
-          >
-            {[
-              { value: "9", label: "Topics", color: "#6366f1" },
-              {
-                value: `${TOTAL_SESSIONS}+`,
-                label: "Sessions",
-                color: "#0ea5e9",
-              },
-              { value: "FAANG", label: "Ready", color: "#10b981" },
-              { value: "Live", label: "Monitored", color: "#f59e0b" },
-            ].map((stat) => (
-              <div
-                key={stat.label}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  padding: "10px 18px",
-                  borderRadius: "12px",
-                  background: "rgba(255,255,255,0.04)",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: "20px",
-                    fontWeight: 800,
-                    color: stat.color,
-                    fontFamily: "'DM Mono',monospace",
-                  }}
-                >
-                  {stat.value}
-                </span>
-                <span
-                  style={{
-                    fontSize: "12px",
-                    color: "#64748b",
-                    fontWeight: 600,
-                    textTransform: "uppercase",
-                    letterSpacing: "0.5px",
-                  }}
-                >
-                  {stat.label}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ── Topic grid ── */}
+        {/* ── Topic Navigation Grid ── */}
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fill,minmax(190px,1fr))",
-            gap: "12px",
+            gridTemplateColumns: "repeat(auto-fill, minmax(185px, 1fr))",
+            gap: "10px",
             marginBottom: "40px",
           }}
         >
           {SECTION_META.map((meta) => (
-            <button
+            <TopicCard
               key={meta.key}
+              meta={meta}
+              isOpen={openSections[meta.key]}
               onClick={() => jumpTo(meta.key)}
-              style={{
-                background: openSections[meta.key]
-                  ? `${meta.accent}18`
-                  : "rgba(255,255,255,0.03)",
-                border: `1px solid ${openSections[meta.key] ? meta.accent + "50" : "rgba(255,255,255,0.07)"}`,
-                borderRadius: "12px",
-                padding: "14px 16px",
-                cursor: "pointer",
-                textAlign: "left",
-                transition: "all 0.2s",
-                boxShadow: openSections[meta.key]
-                  ? `0 0 20px ${meta.glow}`
-                  : "none",
-              }}
-            >
-              <div style={{ fontSize: "20px", marginBottom: "6px" }}>
-                {meta.icon}
-              </div>
-              <div
-                style={{
-                  fontSize: "12px",
-                  fontWeight: 700,
-                  color: openSections[meta.key] ? meta.accent : "#94a3b8",
-                  marginBottom: "2px",
-                }}
-              >
-                {meta.label}
-              </div>
-              <div style={{ fontSize: "11px", color: "#475569" }}>
-                {meta.sessions} sessions
-              </div>
-            </button>
+            />
           ))}
         </div>
 
         {/* ── Accordion sections ── */}
-        {SECTION_META.map((meta) => {
-          const TableComponent = meta.Table;
-          return (
-            <div
-              key={meta.key}
-              id={`section-${meta.key}`}
-              style={{
-                marginBottom: "16px",
-                borderRadius: "16px",
-                background: "rgba(15,23,42,0.8)",
-                border: `1px solid ${openSections[meta.key] ? meta.accent + "35" : "rgba(255,255,255,0.07)"}`,
-                overflow: "hidden",
-                backdropFilter: "blur(12px)",
-                transition: "border-color 0.3s, box-shadow 0.3s",
-                boxShadow: openSections[meta.key]
-                  ? `0 0 40px ${meta.glow}, 0 4px 24px rgba(0,0,0,0.3)`
-                  : "0 2px 12px rgba(0,0,0,0.2)",
-              }}
-            >
-              <SectionHeader
-                meta={meta}
-                isOpen={openSections[meta.key]}
-                onToggle={toggleSection}
-              />
-              {openSections[meta.key] && (
-                <div style={{ animation: "fadeSlide 0.25s ease" }}>
-                  <TableComponent />
-                </div>
-              )}
-            </div>
-          );
-        })}
+        <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+          {SECTION_META.map((meta) => {
+            const TableComponent = meta.Table;
+            return (
+              <div
+                key={meta.key}
+                id={`section-${meta.key}`}
+                style={{
+                  borderRadius: "12px",
+                  // Glassmorphic surface: same atmospheric depth as the hero cards
+                  background: openSections[meta.key]
+                    ? `linear-gradient(135deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.02) 100%)`
+                    : `linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.015) 100%)`,
+                  border: `1px solid ${openSections[meta.key] ? meta.accent + "30" : "rgba(255,255,255,0.07)"}`,
+                  overflow: "hidden",
+                  transition:
+                    "border-color 0.25s, box-shadow 0.25s, background 0.25s",
+                  boxShadow: openSections[meta.key]
+                    ? `0 8px 32px rgba(0,0,0,0.4), 0 0 40px ${meta.accent}0c, inset 0 1px 0 rgba(255,255,255,0.08)`
+                    : "0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.04)",
+                  backdropFilter: "blur(16px)",
+                }}
+              >
+                <SectionHeader
+                  meta={meta}
+                  isOpen={openSections[meta.key]}
+                  onToggle={toggleSection}
+                />
+                {openSections[meta.key] && (
+                  <div
+                    style={{
+                      animation: "fadeSlide 0.2s ease",
+                      borderTop: `1px solid rgba(255,255,255,0.06)`,
+                      background: "rgba(0,0,0,0.25)",
+                    }}
+                  >
+                    <TableComponent />
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Footer */}
+        <div
+          style={{
+            marginTop: "60px",
+            paddingTop: "20px",
+            borderTop: "1px solid rgba(255,255,255,0.06)",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "10px",
+          }}
+        ></div>
       </div>
 
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500;700&display=swap');
-        @keyframes fadeSlide { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
-        *{box-sizing:border-box}
-        ::-webkit-scrollbar{width:6px;height:6px}
-        ::-webkit-scrollbar-track{background:rgba(255,255,255,0.02)}
-        ::-webkit-scrollbar-thumb{background:rgba(99,102,241,0.3);border-radius:3px}
-        ::-webkit-scrollbar-thumb:hover{background:rgba(99,102,241,0.5)}
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        @keyframes fadeSlide { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:translateY(0)} }
+        *{box-sizing:border-box;margin:0;padding:0}
+        ::-webkit-scrollbar{width:5px;height:5px}
+        ::-webkit-scrollbar-track{background:rgba(0,0,0,0.3)}
+        ::-webkit-scrollbar-thumb{background:rgba(0,229,160,0.3);border-radius:2px}
+        ::-webkit-scrollbar-thumb:hover{background:rgba(0,229,160,0.6)}
+        ::selection{background:rgba(0,229,160,0.2);color:#fff}
       `}</style>
     </div>
   );

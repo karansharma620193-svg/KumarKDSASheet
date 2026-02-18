@@ -2,87 +2,102 @@ import { useState } from "react";
 
 const CTAFooterSection = () => {
   const footerLinks = {
-    Platform: ["Features", "Security", "API", "Integrations"],
-    Solutions: ["For Companies", "For Contests", "For Schools", "Enterprise"],
-    Support: ["Documentation", "Help Center", "Contact Us", "Status"],
+    Topics: [
+      "Arrays & Hashing",
+      "Trees & Graphs",
+      "Dynamic Programming",
+      "System Design",
+    ],
+    Resources: [
+      "Problem Sheet",
+      "Solutions",
+      "Editorials",
+      "Video Explanations",
+    ],
+    Community: ["Discord", "Leaderboard", "Study Groups", "Contests"],
   };
 
   return (
-    <div className="bg-gradient-to-b from-gray-900 via-slate-900 to-blue-900 relative overflow-hidden">
-      {/* Background blobs */}
-      <div className="absolute inset-0">
-        <div className="absolute top-20 left-20 w-96 h-96 bg-blue-600 rounded-full blur-3xl opacity-10 animate-pulse" />
-        <div className="absolute top-40 right-20 w-96 h-96 bg-cyan-500 rounded-full blur-3xl opacity-10 animate-pulse animation-delay-2000" />
-        <div className="absolute bottom-20 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-500 rounded-full blur-3xl opacity-10 animate-pulse animation-delay-4000" />
-      </div>
+    <div className="font-['Georgia','Times_New_Roman',serif] bg-[#0a0a0f]">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=IBM+Plex+Mono:wght@300;400;500&display=swap');
 
-      {/* Floating particles */}
-      <div className="absolute inset-0 overflow-hidden">
-        {[...Array(15)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute animate-float"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 5}s`,
-            }}
-          >
-            <div className="w-1 h-1 bg-blue-400 rounded-full opacity-40" />
-          </div>
-        ))}
-      </div>
+        @keyframes drift1 {
+          0%, 100% { transform: translate(0, 0) scale(1); }
+          50% { transform: translate(40px, 30px) scale(1.05); }
+        }
 
-      <div className="relative z-10">
-        {/* CTA */}
-        <div className="container mx-auto px-6 py-24 text-center">
-          <h2 className="text-4xl md:text-6xl font-bold text-white mb-8">
-            Ready to Eliminate Cheating?
-          </h2>
-          <p className="text-xl text-blue-200 max-w-3xl mx-auto mb-12">
-            Join thousands of companies and contest organizers who trust Code
-            Legal for secure coding assessments.
-          </p>
+        @keyframes drift2 {
+          0%, 100% { transform: translate(0, 0) scale(1); }
+          50% { transform: translate(-30px, -40px) scale(1.08); }
+        }
 
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <button className="px-10 py-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-full font-semibold hover:scale-105 transition">
-              Start Your Free Trial
-            </button>
-            <button className="px-10 py-4 border-2 border-blue-400 text-blue-300 rounded-full hover:bg-blue-400 hover:text-gray-900 transition">
-              Schedule Demo
-            </button>
-          </div>
-        </div>
+        @keyframes floatUp {
+          0% { transform: translateY(0) scale(1); opacity: 0; }
+          20% { opacity: 0.6; }
+          100% { transform: translateY(-120px) scale(0); opacity: 0; }
+        }
 
-        {/* Divider */}
-        <div className="container mx-auto px-6">
-          <div className="h-px bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-30" />
-        </div>
+        .animate-drift1 { animation: drift1 12s ease-in-out infinite; }
+        .animate-drift2 { animation: drift2 15s ease-in-out infinite; }
+        .animate-floatUp { animation: floatUp var(--duration) var(--delay) ease-in infinite; }
+      `}</style>
 
-        {/* Footer */}
-        <footer className="container mx-auto px-6 py-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
-            {/* Brand */}
+      {/* CTA Section */}
+
+      {/* Divider */}
+      <div className="w-full h-px bg-gradient-to-r from-transparent via-[#1a1a2a] to-transparent" />
+
+      {/* Footer - Clearly Separated */}
+      <footer className="bg-[#06060a] pt-20 pb-8">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          {/* Main Footer Content */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8 pb-16">
+            {/* Brand Column - Takes 2 columns on lg screens */}
             <div className="lg:col-span-2">
-              <h3 className="text-2xl font-bold text-white mb-4">Code Legal</h3>
-              <p className="text-blue-200 max-w-md">
-                The world's most secure coding assessment platform.
+              <div className="flex items-center gap-2 mb-6">
+                <div className="w-8 h-8 bg-green-500/20 rounded-lg flex items-center justify-center">
+                  <div className="w-4 h-4 bg-green-500 rounded-sm" />
+                </div>
+                <span className="font-['Playfair_Display',serif] text-2xl font-bold text-white">
+                  DSA Sheet
+                </span>
+              </div>
+              <p className="font-['IBM_Plex_Mono',monospace] text-sm text-[#555568] leading-relaxed max-w-sm mb-6">
+                The structured path to mastering data structures and algorithms
+                — built for engineers, by engineers.
               </p>
+              <div className="flex gap-4">
+                {["Twitter", "LinkedIn", "GitHub"].map((name) => (
+                  <a
+                    key={name}
+                    href="#"
+                    className="text-[#333345] hover:text-green-500 transition-colors duration-200 text-sm font-['IBM_Plex_Mono',monospace]"
+                  >
+                    {name}
+                  </a>
+                ))}
+              </div>
             </div>
 
-            {/* Links */}
+            {/* Link Columns */}
             {Object.entries(footerLinks).map(([category, links]) => (
               <div key={category}>
-                <h4 className="text-white font-semibold mb-4">{category}</h4>
-                <ul className="space-y-3">
+                <h3 className="font-['IBM_Plex_Mono',monospace] text-xs font-semibold tracking-[0.2em] uppercase text-green-500 mb-6">
+                  {category}
+                </h3>
+                <ul className="space-y-4">
                   {links.map((link) => (
                     <li key={link}>
-                      <button
-                        type="button"
-                        className="text-blue-200 hover:text-white transition hover:translate-x-1"
+                      <a
+                        href="#"
+                        className="font-['IBM_Plex_Mono',monospace] text-sm text-[#555568] hover:text-white transition-colors duration-200 flex items-center gap-2 group"
                       >
+                        <span className="text-green-500 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-lg leading-none">
+                          →
+                        </span>
                         {link}
-                      </button>
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -90,48 +105,34 @@ const CTAFooterSection = () => {
             ))}
           </div>
 
-          {/* Bottom */}
-          <div className="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center">
-            <p className="text-blue-200 text-sm mb-4 md:mb-0">
-              © 2026 Code Legal. All rights reserved.
-            </p>
-
-            <div className="flex space-x-6">
-              {["Twitter", "LinkedIn", "GitHub"].map((name) => (
-                <button
-                  key={name}
-                  type="button"
-                  aria-label={name}
-                  className="text-blue-200 hover:text-white transition"
-                >
-                  {name}
-                </button>
-              ))}
+          {/* Bottom Bar */}
+          <div className="border-t border-[#1a1a2a] pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div className="font-['IBM_Plex_Mono',monospace] text-xs text-[#333345]">
+              © 2026 DSA Sheet. All rights reserved.
+            </div>
+            <div className="flex gap-6">
+              <a
+                href="#"
+                className="font-['IBM_Plex_Mono',monospace] text-xs text-[#333345] hover:text-green-500 transition-colors duration-200"
+              >
+                Privacy Policy
+              </a>
+              <a
+                href="#"
+                className="font-['IBM_Plex_Mono',monospace] text-xs text-[#333345] hover:text-green-500 transition-colors duration-200"
+              >
+                Terms of Service
+              </a>
+              <a
+                href="#"
+                className="font-['IBM_Plex_Mono',monospace] text-xs text-[#333345] hover:text-green-500 transition-colors duration-200"
+              >
+                Cookie Policy
+              </a>
             </div>
           </div>
-        </footer>
-      </div>
-
-      <style jsx>{`
-        @keyframes float {
-          0%,
-          100% {
-            transform: translateY(0);
-          }
-          50% {
-            transform: translateY(-15px);
-          }
-        }
-        .animate-float {
-          animation: float 6s ease-in-out infinite;
-        }
-        .animation-delay-2000 {
-          animation-delay: 2s;
-        }
-        .animation-delay-4000 {
-          animation-delay: 4s;
-        }
-      `}</style>
+        </div>
+      </footer>
     </div>
   );
 };
