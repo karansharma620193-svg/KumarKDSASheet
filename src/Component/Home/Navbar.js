@@ -123,7 +123,7 @@ export default function Hero() {
             <div className="anim-1 inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/20 rounded-full px-4 py-1.5 mb-7">
               <span className="dot-pulse w-2 h-2 rounded-full bg-teal-400 inline-block shrink-0" />
               <span className="f-mono text-[11px] tracking-widest text-teal-400 uppercase">
-                450+ Curated Problems
+                Best Curated Problems
               </span>
             </div>
 
@@ -132,10 +132,11 @@ export default function Hero() {
               className="anim-2 f-syne font-extrabold leading-[1.06] tracking-tight text-white mb-5"
               style={{ fontSize: "clamp(2.8rem, 5vw, 4.2rem)" }}
             >
-              Crack DSA with
+              Kumar k
+            
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-emerald-300">
-                Kumar K's
+                 DSA sheet
               </span>{" "}
               Sheet
             </h1>
