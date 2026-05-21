@@ -26,13 +26,14 @@ import Schedule from "./Component/Home/Schedule";
 import CTAFooterSection from "./Component/Home/Footer";
 import Compiler from "./Component/compiler";
 import DSAStudyPlanner from "./Component/Home/DSAStudyPlanner";
+import QuestionTable from "./Component/Home/DSAStudyPlanner";
 
 const App = () => {
   return (
     <div>
       <Navbar />
       <Routes>
-        <Route path="/" element={<DSAStudyPlanner />} />
+        <Route path="/" element={<QuestionTable />} />
       </Routes>
       <CTAFooterSection />
     </div>
