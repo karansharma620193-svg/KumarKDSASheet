@@ -450,7 +450,7 @@ export default function DSAStudyPlanner() {
                     style={{
                       padding: "12px 16px",
                       color: TEXT,
-                      fontSize: "13px",
+                      fontSize: "15px",
                       fontWeight: 500,
                     }}
                   >
