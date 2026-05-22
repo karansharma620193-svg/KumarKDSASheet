@@ -30,8 +30,17 @@ export default function WhyDSA() {
         .f-mono  { font-family: 'JetBrains Mono', monospace; }
         .f-body  { font-family: 'DM Sans', sans-serif; 
       `}</style>
-      <h1 className="f-syne font-extrabold text-white text-center text-4xl leading-tight">
-        Kumar K DSA Sheet{" "}
+      <h1
+        className="text-center"
+        style={{
+          fontSize: "clamp(40px, 5vw, 100px)",
+          fontWeight: 800,
+          color: "#ff1f1f", // bright red
+          marginBottom: "8px",
+          letterSpacing: "-0.5px",
+        }}
+      >
+        Kumar K DSA Sheet
       </h1>
       <div className="max-w-8xl mt-4 mx-auto border-l-4 border-teal-400 rounded-r-2xl bg-[#060C10] pl-8 pr-6 py-8">
         {/* Heading */}
@@ -41,7 +50,7 @@ export default function WhyDSA() {
             <span className="text-red-400 text-lg">?</span>
           </div>
 
-          <h2 className="f-syne font-extrabold text-white text-2xl leading-tight">
+          <h2 className=" font-extrabold text-white text-2xl ">
             Why <span className="text-blue-400">DSA (OA + Interview)</span> Prep
             is Needed
           </h2>
