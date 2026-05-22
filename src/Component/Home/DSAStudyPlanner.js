@@ -344,7 +344,7 @@ export default function DSAStudyPlanner() {
                 >
                   Question Name
                 </th>
-                <th
+                {/* <th
                   style={{
                     padding: "12px 16px",
                     textAlign: "center",
@@ -359,7 +359,7 @@ export default function DSAStudyPlanner() {
                   }}
                 >
                   Session No
-                </th>
+                </th> */}
                 <th
                   style={{
                     padding: "12px 16px",
