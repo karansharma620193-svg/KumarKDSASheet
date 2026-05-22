@@ -456,7 +456,7 @@ export default function DSAStudyPlanner() {
                   >
                     {session.title}
                   </td>
-                  <td
+                  {/* <td
                     style={{
                       padding: "12px 16px",
                       color: TEXT_MID,
@@ -466,7 +466,7 @@ export default function DSAStudyPlanner() {
                     }}
                   >
                     {session.sessionNumber}
-                  </td>
+                  </td> */}
                   <td style={{ padding: "12px 16px" }}>
                     <Badge label={session.category} />
                   </td>
