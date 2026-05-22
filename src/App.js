@@ -27,11 +27,12 @@ import CTAFooterSection from "./Component/Home/Footer";
 import Compiler from "./Component/compiler";
 import DSAStudyPlanner from "./Component/Home/DSAStudyPlanner";
 import QuestionTable from "./Component/Home/DSAStudyPlanner";
+import WhyDSA from "./Component/Home/Navbar";
 
 const App = () => {
   return (
     <div>
-      <Navbar />
+      <WhyDSA />
       <Routes>
         <Route path="/" element={<QuestionTable />} />
       </Routes>
