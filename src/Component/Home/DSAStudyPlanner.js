@@ -286,7 +286,9 @@ export default function DSAStudyPlanner() {
               marginBottom: "8px",
               letterSpacing: "-0.5px",
             }}
-          ></h1>
+          >
+            Hashing(Prefix/Suffix) - (Arrays & Strings)
+          </h1>
           {/* <p
             style={{
               fontSize: "13px",
@@ -374,7 +376,7 @@ export default function DSAStudyPlanner() {
                 >
                   Category
                 </th>
-                <th
+                {/* <th
                   style={{
                     padding: "12px 16px",
                     textAlign: "left",
@@ -388,7 +390,7 @@ export default function DSAStudyPlanner() {
                   }}
                 >
                   Subtitle
-                </th>
+                </th> */}
                 <th
                   style={{
                     padding: "12px 16px",
@@ -468,7 +470,7 @@ export default function DSAStudyPlanner() {
                   <td style={{ padding: "12px 16px" }}>
                     <Badge label={session.category} />
                   </td>
-                  <td style={{ padding: "12px 16px" }}>
+                  {/* <td style={{ padding: "12px 16px" }}>
                     {session.subtitle && (
                       <span
                         style={{
@@ -480,7 +482,7 @@ export default function DSAStudyPlanner() {
                         {session.subtitle}
                       </span>
                     )}
-                  </td>
+                  </td> */}
                   <td style={{ padding: "12px 16px", textAlign: "center" }}>
                     {session.questionLink && (
                       <ResourceLink href={session.questionLink}>
