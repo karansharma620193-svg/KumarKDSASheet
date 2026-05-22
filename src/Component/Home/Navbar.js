@@ -57,7 +57,7 @@ export default function WhyDSA() {
         </div>
 
         {/* Intro */}
-        <p className="f-body text-zinc-400 text-[15px] leading-relaxed mb-5">
+        <p className="f-body text-zinc-400 text-[15px] mb-5">
           Top companies{" "}
           <span className="text-blue-400 font-semibold">
             LIVE and BREATHE DSA
@@ -69,7 +69,7 @@ export default function WhyDSA() {
         {/* Trend callout */}
         <div className="flex gap-3 items-start bg-white/[0.03] border border-white/[0.07] rounded-xl px-4 py-3.5 mb-5">
           <span className="text-base shrink-0 mt-0.5">💡</span>
-          <p className="f-body text-zinc-300 text-sm leading-relaxed">
+          <p className="f-body text-zinc-300 text-sm ">
             <span className="text-zinc-100 font-semibold">
               2026 Hiring Trend:
             </span>{" "}
@@ -80,14 +80,14 @@ export default function WhyDSA() {
         </div>
 
         {/* Surface-level warning */}
-        <p className="f-body text-zinc-400 text-sm leading-relaxed italic mb-6">
+        <p className="f-body text-zinc-400 text-sm  italic mb-6">
           If you're only solving{" "}
           <em>easy–medium Standard influencer DSA sheet problems</em>, you're
           preparing at the surface level — and that won't cut it anymore. 🚀
         </p>
 
         {/* Sub-heading */}
-        <p className="f-syne font-bold text-zinc-100 text-[15px] mb-4">
+        <p className=" font-bold text-zinc-100 text-[15px] mb-4">
           To crack FAANGM + top product-based companies, you must:
         </p>
 
