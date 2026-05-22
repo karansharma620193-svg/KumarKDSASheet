@@ -420,7 +420,7 @@ export default function DSAStudyPlanner() {
                     borderBottom: `1px solid ${BORDER}`,
                   }}
                 >
-                  Resources
+                  Video Course
                 </th>
               </tr>
             </thead>
