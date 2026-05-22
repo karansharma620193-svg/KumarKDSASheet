@@ -12,14 +12,6 @@ export default function WhyDSA() {
       bold: "real OA & interview difficulty",
       text: "Train for real OA & interview difficulty",
     },
-    {
-      bold: "development with industry level projects",
-      text: "Master full-stack (Java + Python + MERN) development with industry level projects and training tailored for your success.",
-    },
-    {
-      bold: "with our industry-oriented System Design training..",
-      text: "Crack top-tech interviews with our industry-oriented System Design training..",
-    },
   ];
 
   return (
@@ -35,7 +27,7 @@ export default function WhyDSA() {
         style={{
           fontSize: "clamp(40px, 5vw, 100px)",
           fontWeight: 800,
-          color: "#ff1f1f", // bright red
+          color: "#F0FE01", // bright red
           marginBottom: "8px",
           letterSpacing: "-0.5px",
         }}
