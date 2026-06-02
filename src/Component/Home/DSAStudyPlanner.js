@@ -1,3 +1,4 @@
+import React from "react";
 import { useState, useEffect } from "react";
 
 // ─── Unified Theme Tokens ──────────────────────────────────────────────
@@ -86,25 +87,26 @@ export default function DSAStudyPlanner() {
       })
       .then((data) => {
         console.log("API Data:", data);
+
+        // Define the desired course order
+        const courseOrder = [
+          "Hashing",
+          "Two Pointer",
+          "Binary Search",
+          "Greedy Algorithms",
+          "Recursion",
+          "Dynamic Programming",
+          "Graph",
+          "Math",
+          "Trees",
+        ];
+
         // Group sessions by course
-        const groupedSessions = [];
+        const courseMap = new Map();
+
         if (data?.courses) {
-          // Custom order: Hashing first, then maintain original order for others
-          const coursesCopy = [...data.courses];
-
-          // Find Hashing course index
-          const hashingIndex = coursesCopy.findIndex(
-            (course) => course.title === "Hashing",
-          );
-
-          // If Hashing exists, move it to the front
-          if (hashingIndex !== -1) {
-            const hashingCourse = coursesCopy.splice(hashingIndex, 1)[0];
-            coursesCopy.unshift(hashingCourse);
-          }
-
-          // Process courses in the new order
-          coursesCopy.forEach((course) => {
+          // First, map all courses by their title
+          data.courses.forEach((course) => {
             if (course.sessions && course.sessions.length > 0) {
               // Sort sessions within the course by serialNumber
               const sortedSessions = [...course.sessions].sort((a, b) => {
@@ -115,14 +117,29 @@ export default function DSAStudyPlanner() {
                 return a.serialNumber - b.serialNumber;
               });
 
-              groupedSessions.push({
+              courseMap.set(course.title, {
                 courseTitle: course.title,
                 sessions: sortedSessions,
               });
             }
           });
+
+          // Arrange courses in the specified order
+          const groupedSessions = [];
+          for (const courseName of courseOrder) {
+            if (courseMap.has(courseName)) {
+              groupedSessions.push(courseMap.get(courseName));
+              courseMap.delete(courseName); // Remove it from map
+            }
+          }
+
+          // Add any remaining courses that weren't in the order list at the end
+          for (const [_, courseGroup] of courseMap) {
+            groupedSessions.push(courseGroup);
+          }
+
+          setSessions(groupedSessions);
         }
-        setSessions(groupedSessions);
         setLoading(false);
       })
       .catch((err) => {
@@ -303,20 +320,7 @@ export default function DSAStudyPlanner() {
         }}
       >
         {/* <div style={{ marginBottom: "40px" }}>
-          <h1
-            style={{
-              fontSize: "clamp(24px, 5vw, 32px)",
-              fontWeight: 800,
-              background: `linear-gradient(135deg, ${GREEN}, #4ade80)`,
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-              marginBottom: "8px",
-              letterSpacing: "-0.5px",
-            }}
-          > */}
-        {/* DSA Study Planner - Complete Course Structure */}
-        {/* </h1>
+          <h1>DSA Study Planner - Complete Course Structure</h1>
           <p
             style={{
               fontSize: "13px",
@@ -331,6 +335,7 @@ export default function DSAStudyPlanner() {
             questions across {sessions.length} topics
           </p>
         </div> */}
+
         {/* Direct Table - No Course Card Wrapper */}
         <div style={{ overflowX: "auto" }}>
           <table
@@ -426,9 +431,9 @@ export default function DSAStudyPlanner() {
             </thead>
             <tbody>
               {sessions.map((courseGroup, groupIdx) => (
-                <>
+                <React.Fragment key={`course-${groupIdx}`}>
                   {/* Course Title Header Row */}
-                  <tr key={`course-${groupIdx}`}>
+                  <tr>
                     <td
                       colSpan="5"
                       style={{
@@ -458,10 +463,7 @@ export default function DSAStudyPlanner() {
                             letterSpacing: "-0.5px",
                           }}
                         >
-                          {groupIdx === 0 &&
-                          courseGroup.courseTitle === "Hashing"
-                            ? "🎯 "
-                            : "📚 "}
+                          {groupIdx === 0 ? "🎯 " : "📚 "}
                           {courseGroup.courseTitle}
                         </span>
                         <span
@@ -547,11 +549,12 @@ export default function DSAStudyPlanner() {
                       </td>
                     </tr>
                   ))}
-                </>
+                </React.Fragment>
               ))}
             </tbody>
           </table>
         </div>
+
         <div
           style={{
             marginTop: "48px",
