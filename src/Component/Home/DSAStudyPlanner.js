@@ -86,23 +86,43 @@ export default function DSAStudyPlanner() {
       })
       .then((data) => {
         console.log("API Data:", data);
-        // Extract all sessions from all courses
-        const allSessions = [];
+        // Group sessions by course
+        const groupedSessions = [];
         if (data?.courses) {
-          data.courses.forEach((course) => {
+          // Custom order: Hashing first, then maintain original order for others
+          const coursesCopy = [...data.courses];
+
+          // Find Hashing course index
+          const hashingIndex = coursesCopy.findIndex(
+            (course) => course.title === "Hashing",
+          );
+
+          // If Hashing exists, move it to the front
+          if (hashingIndex !== -1) {
+            const hashingCourse = coursesCopy.splice(hashingIndex, 1)[0];
+            coursesCopy.unshift(hashingCourse);
+          }
+
+          // Process courses in the new order
+          coursesCopy.forEach((course) => {
             if (course.sessions && course.sessions.length > 0) {
-              allSessions.push(...course.sessions);
+              // Sort sessions within the course by serialNumber
+              const sortedSessions = [...course.sessions].sort((a, b) => {
+                if (a.serialNumber === null && b.serialNumber === null)
+                  return 0;
+                if (a.serialNumber === null) return -1;
+                if (b.serialNumber === null) return 1;
+                return a.serialNumber - b.serialNumber;
+              });
+
+              groupedSessions.push({
+                courseTitle: course.title,
+                sessions: sortedSessions,
+              });
             }
           });
         }
-        // Sort by serialNumber
-        allSessions.sort((a, b) => {
-          if (a.serialNumber === null && b.serialNumber === null) return 0;
-          if (a.serialNumber === null) return -1;
-          if (b.serialNumber === null) return 1;
-          return a.serialNumber - b.serialNumber;
-        });
-        setSessions(allSessions);
+        setSessions(groupedSessions);
         setLoading(false);
       })
       .catch((err) => {
@@ -228,6 +248,14 @@ export default function DSAStudyPlanner() {
     );
   }
 
+  // Helper function to get gradient style for course titles
+  const getGradientStyle = () => ({
+    background: `linear-gradient(135deg, ${GREEN}, #4ade80)`,
+    WebkitBackgroundClip: "text",
+    WebkitTextFillColor: "transparent",
+    backgroundClip: "text",
+  });
+
   return (
     <div
       style={{
@@ -274,7 +302,7 @@ export default function DSAStudyPlanner() {
           padding: "40px 24px 80px",
         }}
       >
-        <div style={{ marginBottom: "40px" }}>
+        {/* <div style={{ marginBottom: "40px" }}>
           <h1
             style={{
               fontSize: "clamp(24px, 5vw, 32px)",
@@ -286,20 +314,23 @@ export default function DSAStudyPlanner() {
               marginBottom: "8px",
               letterSpacing: "-0.5px",
             }}
-          >
-            Hashing(Prefix/Suffix) - (Arrays & Strings)
-          </h1>
-          {/* <p
+          > */}
+        {/* DSA Study Planner - Complete Course Structure */}
+        {/* </h1>
+          <p
             style={{
               fontSize: "13px",
               color: TEXT_MID,
               fontFamily: "'JetBrains Mono', monospace",
             }}
           >
-            {sessions.length} questions available
-          </p> */}
-        </div>
-
+            {sessions.reduce(
+              (total, course) => total + course.sessions.length,
+              0,
+            )}{" "}
+            questions across {sessions.length} topics
+          </p>
+        </div> */}
         {/* Direct Table - No Course Card Wrapper */}
         <div style={{ overflowX: "auto" }}>
           <table
@@ -344,22 +375,6 @@ export default function DSAStudyPlanner() {
                 >
                   Question Name
                 </th>
-                {/* <th
-                  style={{
-                    padding: "12px 16px",
-                    textAlign: "center",
-                    fontSize: "11px",
-                    fontWeight: 700,
-                    letterSpacing: "1px",
-                    textTransform: "uppercase",
-                    color: "#F0FE01",
-                    background: "rgba(0,0,0,0.4)",
-                    borderBottom: `1px solid ${BORDER}`,
-                    width: "80px",
-                  }}
-                >
-                  Session No
-                </th> */}
                 <th
                   style={{
                     padding: "12px 16px",
@@ -376,21 +391,6 @@ export default function DSAStudyPlanner() {
                 >
                   Category
                 </th>
-                {/* <th
-                  style={{
-                    padding: "12px 16px",
-                    textAlign: "left",
-                    fontSize: "11px",
-                    fontWeight: 700,
-                    letterSpacing: "1px",
-                    textTransform: "uppercase",
-                    color: TEXT_DIM,
-                    background: "rgba(0,0,0,0.4)",
-                    borderBottom: `1px solid ${BORDER}`,
-                  }}
-                >
-                  Subtitle
-                </th> */}
                 <th
                   style={{
                     padding: "12px 16px",
@@ -425,94 +425,133 @@ export default function DSAStudyPlanner() {
               </tr>
             </thead>
             <tbody>
-              {sessions.map((session, idx) => (
-                <tr
-                  key={session._id || idx}
-                  style={{
-                    background:
-                      idx % 2 === 0 ? "transparent" : "rgba(255,255,255,0.01)",
-                    borderBottom: "1px solid rgba(255,255,255,0.04)",
-                  }}
-                >
-                  <td
-                    style={{
-                      padding: "12px 16px",
-                      color: TEXT,
-                      fontWeight: 500,
-                      fontSize: "13px",
-                      textAlign: "center",
-                      fontFamily: "'JetBrains Mono', monospace",
-                    }}
-                  >
-                    {session.serialNumber}
-                  </td>
-                  <td
-                    style={{
-                      padding: "12px 16px",
-                      color: TEXT,
-                      fontSize: "15px",
-                      fontWeight: 500,
-                    }}
-                  >
-                    {session.title}
-                  </td>
-                  {/* <td
-                    style={{
-                      padding: "12px 16px",
-                      color: TEXT_MID,
-                      fontSize: "13px",
-                      textAlign: "center",
-                      fontFamily: "'JetBrains Mono', monospace",
-                    }}
-                  >
-                    {session.sessionNumber}
-                  </td> */}
-                  <td style={{ padding: "12px 16px" }}>
-                    <Badge label={session.category} />
-                  </td>
-                  {/* <td style={{ padding: "12px 16px" }}>
-                    {session.subtitle && (
-                      <span
+              {sessions.map((courseGroup, groupIdx) => (
+                <>
+                  {/* Course Title Header Row */}
+                  <tr key={`course-${groupIdx}`}>
+                    <td
+                      colSpan="5"
+                      style={{
+                        padding: "20px 16px 12px 16px",
+                        background: "rgba(0,0,0,0.3)",
+                        borderBottom: `2px solid ${GREEN_BORDER}`,
+                        borderTop:
+                          groupIdx > 0 ? `2px solid ${BORDER}` : "none",
+                      }}
+                    >
+                      <div
                         style={{
-                          fontSize: "11px",
-                          color: TEXT_MID,
-                          fontStyle: "italic",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "12px",
                         }}
                       >
-                        {session.subtitle}
-                      </span>
-                    )}
-                  </td> */}
-                  <td style={{ padding: "12px 16px", textAlign: "center" }}>
-                    {session.questionLink && (
-                      <ResourceLink href={session.questionLink}>
-                        🔗 Question
-                      </ResourceLink>
-                    )}
-                  </td>
-                  <td style={{ padding: "12px 16px" }}>
-                    <div
-                      style={{ display: "flex", flexWrap: "wrap", gap: "4px" }}
-                    >
-                      {session.resources && session.resources.length > 0 ? (
-                        session.resources.map((resource, ridx) => (
-                          <ResourceLink key={ridx} href={resource.url}>
-                            {resource.label}
-                          </ResourceLink>
-                        ))
-                      ) : (
-                        <span style={{ color: TEXT_DIM, fontSize: "11px" }}>
-                          —
+                        <span
+                          style={{
+                            fontSize: "clamp(24px, 5vw, 32px)",
+                            fontWeight: 800,
+                            background: `linear-gradient(135deg, ${GREEN}, #4ade80)`,
+                            WebkitBackgroundClip: "text",
+                            WebkitTextFillColor: "transparent",
+                            backgroundClip: "text",
+                            marginBottom: "8px",
+                            letterSpacing: "-0.5px",
+                          }}
+                        >
+                          {groupIdx === 0 &&
+                          courseGroup.courseTitle === "Hashing"
+                            ? "🎯 "
+                            : "📚 "}
+                          {courseGroup.courseTitle}
                         </span>
-                      )}
-                    </div>
-                  </td>
-                </tr>
+                        <span
+                          style={{
+                            fontSize: "11px",
+                            color: TEXT_MID,
+                            fontFamily: "'JetBrains Mono', monospace",
+                            background: "rgba(255,255,255,0.05)",
+                            padding: "2px 8px",
+                            borderRadius: "12px",
+                          }}
+                        >
+                          {courseGroup.sessions.length} sessions
+                        </span>
+                      </div>
+                    </td>
+                  </tr>
+
+                  {/* Session Rows */}
+                  {courseGroup.sessions.map((session, idx) => (
+                    <tr
+                      key={session._id || idx}
+                      style={{
+                        background:
+                          idx % 2 === 0
+                            ? "transparent"
+                            : "rgba(255,255,255,0.01)",
+                        borderBottom: "1px solid rgba(255,255,255,0.04)",
+                      }}
+                    >
+                      <td
+                        style={{
+                          padding: "12px 16px",
+                          color: TEXT,
+                          fontWeight: 500,
+                          fontSize: "13px",
+                          textAlign: "center",
+                          fontFamily: "'JetBrains Mono', monospace",
+                        }}
+                      >
+                        {session.serialNumber}
+                      </td>
+                      <td
+                        style={{
+                          padding: "12px 16px",
+                          color: TEXT,
+                          fontSize: "15px",
+                          fontWeight: 500,
+                        }}
+                      >
+                        {session.title}
+                      </td>
+                      <td style={{ padding: "12px 16px" }}>
+                        <Badge label={session.category} />
+                      </td>
+                      <td style={{ padding: "12px 16px", textAlign: "center" }}>
+                        {session.questionLink && (
+                          <ResourceLink href={session.questionLink}>
+                            🔗 Question
+                          </ResourceLink>
+                        )}
+                      </td>
+                      <td style={{ padding: "12px 16px" }}>
+                        <div
+                          style={{
+                            display: "flex",
+                            flexWrap: "wrap",
+                            gap: "4px",
+                          }}
+                        >
+                          {session.resources && session.resources.length > 0 ? (
+                            session.resources.map((resource, ridx) => (
+                              <ResourceLink key={ridx} href={resource.url}>
+                                {resource.label}
+                              </ResourceLink>
+                            ))
+                          ) : (
+                            <span style={{ color: TEXT_DIM, fontSize: "11px" }}>
+                              —
+                            </span>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </>
               ))}
             </tbody>
           </table>
         </div>
-
         <div
           style={{
             marginTop: "48px",
