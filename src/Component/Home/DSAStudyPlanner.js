@@ -80,7 +80,7 @@ export default function DSAStudyPlanner() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch("https://lldwebsite.onrender.com/api/course/all")
+    fetch("https://lld-website-liart.vercel.app/api/course/all")
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
         return res.json();
